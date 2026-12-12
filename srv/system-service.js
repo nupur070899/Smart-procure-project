@@ -15,3 +15,4 @@ export default class SystemService extends cds.ApplicationService {
         return super.init();
     }
 }
+

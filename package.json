@@ -11,5 +11,15 @@
   "scripts": {
     "start": "cds-serve"
   },
+  "cds": {
+    "requires": {
+      "db": {
+        "kind": "sqlite",
+        "credentials": {
+          "url": "db/smartprocure.sqlite"
+        }
+      }
+    }
+  },
   "private": true
 }
