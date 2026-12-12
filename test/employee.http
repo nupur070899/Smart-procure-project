@@ -1,0 +1,32 @@
+### 1. The PR you created earlier, seen through the employee door
+GET http://localhost:4004/employee/PurchaseRequisitions?$expand=items
+
+
+### 2. Create a new PR as an employee
+POST http://localhost:4004/employee/PurchaseRequisitions
+Content-Type: application/json
+
+{
+  "title": "Office chairs",
+  "requester_ID": "e0000000-0000-0000-0000-000000000002",
+  "department_ID": "d0000000-0000-0000-0000-000000000001",
+  "items": [
+    { "itemNo": 10, "description": "Ergonomic chair", "quantity": 5, "unitPrice": 12000 }
+  ]
+}
+
+
+
+### 3. Statuses are readable
+GET http://localhost:4004/employee/PRStatuses
+
+
+### 4. Try to change a status: should be REFUSED
+POST http://localhost:4004/employee/PRStatuses
+Content-Type: application/json
+
+{ "code": "HACK", "name": "Hacked" }
+
+
+### 5. The Employees list does not exist behind this door
+GET http://localhost:4004/employee/Employees
