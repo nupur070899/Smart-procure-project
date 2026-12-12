@@ -1,38 +1,44 @@
-POST http://localhost:4004/admin/Departments
+### 1. Check the statuses (should show 6)
+GET http://localhost:4004/admin/PRStatuses
+
+
+### 2. Create a PR with 2 items in ONE request
+POST http://localhost:4004/admin/PurchaseRequisitions
 Content-Type: application/json
 
 {
-  "code": "IT",
-  "name": "Information Technology",
-  "costCenter": "CC1001"
+  "title": "Laptops for new joiners",
+  "justification": "Onboarding 3 developers in January",
+  "requester_ID": "e0000000-0000-0000-0000-000000000002",
+  "department_ID": "d0000000-0000-0000-0000-000000000001",
+  "neededBy": "2027-01-15",
+  "items": [
+    {
+      "itemNo": 10,
+      "description": "Laptop 16GB RAM",
+      "quantity": 3,
+      "unit": "EA",
+      "unitPrice": 85000
+    },
+    {
+      "itemNo": 20,
+      "description": "Docking station",
+      "quantity": 3,
+      "unit": "EA",
+      "unitPrice": 9000
+    }
+  ]
 }
 
 
-###
+### 3. Read the PR back with everything linked
+GET http://localhost:4004/admin/PurchaseRequisitions?$expand=items,status,requester,department
 
-POST http://localhost:4004/admin/Employees
+
+### 4. Validation test: no title, so expect a 400 error
+POST http://localhost:4004/admin/PurchaseRequisitions
 Content-Type: application/json
 
 {
-  "employeeId": "E001",
-  "firstName": "Nupur",
-  "lastName": "Das",
-  "email": "nupur@example.com",
-  "jobTitle": "Developer",
-  "department_ID": "21f4cda0-ca07-492f-b799-843c999c1726"
-}
-
-
-###
-
-GET http://localhost:4004/admin/Employees?$expand=department
-
-
-###
-
-POST http://localhost:4004/admin/Departments
-Content-Type: application/json
-
-{
-  "code": "HR"
+  "justification": "This should fail"
 }

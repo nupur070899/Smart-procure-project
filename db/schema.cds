@@ -17,3 +17,41 @@ entity Employees: cuid,managed{
     department : Association to Departments;
     manager    : Association to Employees;
 }
+
+entity PRStatuses {
+    key code    : String(20);
+    name        : String(50);
+    criticality : Integer;
+}
+
+entity PurchaseRequisitions : cuid, managed {
+    prNumber      : String(20);
+    title         : String(100) @mandatory;
+    justification : String(500);
+    requester     : Association to Employees;
+    department    : Association to Departments;
+    status        : Association to PRStatuses default 'DRAFT';
+    currency      : String(3) default 'INR';
+    totalAmount   : Decimal(15,2);
+    neededBy      : Date;
+    items         : Composition of many PRItems on items.pr = $self;
+}
+
+entity PRItems : cuid {
+    pr          : Association to PurchaseRequisitions;
+    itemNo      : Integer;
+    description : String(200)  @mandatory;
+    quantity    : Decimal(13,3) @mandatory;
+    unit        : String(10) default 'EA';
+    unitPrice   : Decimal(15,2) @mandatory;
+    netAmount   : Decimal(15,2);
+}
+
+entity Budgets : cuid, managed {
+    department      : Association to Departments;
+    fiscalYear      : Integer       @mandatory;
+    allocatedAmount : Decimal(15,2) @mandatory;
+    reservedAmount  : Decimal(15,2) default 0;
+    consumedAmount  : Decimal(15,2) default 0;
+    availableAmount : Decimal(15,2) = allocatedAmount - reservedAmount - consumedAmount;
+}

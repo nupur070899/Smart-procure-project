@@ -1,0 +1,7 @@
+code,name,criticality
+DRAFT,Draft,0
+SUBMITTED,Submitted,2
+APPROVED,Approved,3
+REJECTED,Rejected,1
+ORDERED,Ordered,5
+CANCELLED,Cancelled,0
