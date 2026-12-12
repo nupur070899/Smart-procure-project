@@ -1,0 +1,33 @@
+### 1. Manager sees only SUBMITTED PRs (should be empty for now)
+GET http://localhost:4004/manager/PurchaseRequisitions
+
+
+### 2. Pretend an employee submitted a PR (done through the admin door)
+PATCH http://localhost:4004/admin/PurchaseRequisitions(53a9225c-b496-4d98-a572-d83ca1c1dcc3)
+Content-Type: application/json
+
+{
+  "status_code": "SUBMITTED"
+}
+
+
+
+
+
+### 3. Manager tries to create a PR: should be REFUSED
+POST http://localhost:4004/manager/PurchaseRequisitions
+Content-Type: application/json
+
+{
+  "title": "Sneaky request"
+}
+
+
+
+### 3. Manager tries to create a PR: should be REFUSED
+POST http://localhost:4004/manager/PurchaseRequisitions
+Content-Type: application/json
+
+{
+  "title": "Sneaky request"
+}
