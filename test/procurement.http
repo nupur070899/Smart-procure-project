@@ -1,0 +1,7 @@
+### 1. Approve the submitted PR (done through the admin door)
+PATCH http://localhost:4004/admin/PurchaseRequisitions(53a9225c-b496-4d98-a572-d83ca1c1dcc3)
+Content-Type: application/json
+
+{
+  "status_code": "APPROVED"
+}

@@ -1,0 +1,22 @@
+### 1. Create a PR (click this FIRST)
+# @name createPR
+POST http://localhost:4004/employee/PurchaseRequisitions
+Content-Type: application/json
+
+{
+  "title": "Office chairs",
+  "requester_ID": "e0000000-0000-0000-0000-000000000002",
+  "department_ID": "d0000000-0000-0000-0000-000000000001",
+  "items": [
+    { "itemNo": 10, "description": "Ergonomic chair", "quantity": 5, "unitPrice": 12000 }
+  ]
+}
+
+
+### 2. Approve that same PR (click this SECOND)
+PATCH http://localhost:4004/admin/PurchaseRequisitions({{createPR.response.body.ID}})
+Content-Type: application/json
+
+{
+  "status_code": "APPROVED"
+}
