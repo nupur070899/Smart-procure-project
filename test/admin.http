@@ -1,0 +1,38 @@
+POST http://localhost:4004/admin/Departments
+Content-Type: application/json
+
+{
+  "code": "IT",
+  "name": "Information Technology",
+  "costCenter": "CC1001"
+}
+
+
+###
+
+POST http://localhost:4004/admin/Employees
+Content-Type: application/json
+
+{
+  "employeeId": "E001",
+  "firstName": "Nupur",
+  "lastName": "Das",
+  "email": "nupur@example.com",
+  "jobTitle": "Developer",
+  "department_ID": "21f4cda0-ca07-492f-b799-843c999c1726"
+}
+
+
+###
+
+GET http://localhost:4004/admin/Employees?$expand=department
+
+
+###
+
+POST http://localhost:4004/admin/Departments
+Content-Type: application/json
+
+{
+  "code": "HR"
+}
