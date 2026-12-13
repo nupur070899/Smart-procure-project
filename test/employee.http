@@ -73,3 +73,18 @@ Content-Type: application/json
     { "itemNo": 10, "description": "Chair", "quantity": 1, "unitPrice": 5000 }
   ]
 }
+
+
+
+### 10. Submit the seed draft PR (PR-2026-0001)
+POST http://localhost:4004/employee/PurchaseRequisitions(a0000000-0000-0000-0000-000000000001)/EmployeeService.submit
+Content-Type: application/json
+
+{}
+
+
+### 11. Submit it AGAIN: should be refused (409)
+POST http://localhost:4004/employee/PurchaseRequisitions(a0000000-0000-0000-0000-000000000001)/EmployeeService.submit
+Content-Type: application/json
+
+{}

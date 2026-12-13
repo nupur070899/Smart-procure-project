@@ -1,9 +1,29 @@
 import cds from '@sap/cds';
 import { registerPRLogic } from './lib/pr-logic.js';
 
+const { SELECT, UPDATE } = cds.ql;
+
 export default class EmployeeService extends cds.ApplicationService {
     async init() {
         registerPRLogic(this);
+
+        const { PurchaseRequisitions } = this.entities;
+
+        this.on('submit', PurchaseRequisitions, async (req) => {
+            const pr = await SELECT.one.from(req.subject).columns('status_code');
+
+            if (!pr) {
+                return req.reject(404, 'Purchase requisition not found');
+            }
+            if (pr.status_code !== 'DRAFT') {
+                return req.reject(409, `Only DRAFT requests can be submitted (current status: ${pr.status_code})`);
+            }
+
+            await UPDATE(req.subject).with({ status_code: 'SUBMITTED' });
+
+            return SELECT.one.from(req.subject);
+        });
+
         return super.init();
     }
 }

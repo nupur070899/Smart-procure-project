@@ -3,7 +3,11 @@ using { smartprocure as db } from '../db/schema';
 @path: '/manager'
 service ManagerService {
     @readonly entity PurchaseRequisitions as projection on db.PurchaseRequisitions
-        where status.code = 'SUBMITTED';
+        where status.code = 'SUBMITTED'
+        actions {
+            action approve();
+            action reject(reason : String);
+        };
 
     @readonly entity PRItems     as projection on db.PRItems;
     @readonly entity Employees   as projection on db.Employees;

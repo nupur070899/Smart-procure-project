@@ -1,0 +1,33 @@
+### 1. Employee submits PR-2026-0001
+POST http://localhost:4004/employee/PurchaseRequisitions(a0000000-0000-0000-0000-000000000001)/EmployeeService.submit
+Content-Type: application/json
+
+{}
+
+
+### 2. Manager approves PR-2026-0002
+POST http://localhost:4004/manager/PurchaseRequisitions(a0000000-0000-0000-0000-000000000002)/ManagerService.approve
+Content-Type: application/json
+
+{}
+
+
+### 3. Manager rejects PR-2026-0001 with NO reason: expect 400
+POST http://localhost:4004/manager/PurchaseRequisitions(a0000000-0000-0000-0000-000000000001)/ManagerService.reject
+Content-Type: application/json
+
+{ "reason": "" }
+
+
+### 4. Manager rejects PR-2026-0001 with a reason: expect 204
+POST http://localhost:4004/manager/PurchaseRequisitions(a0000000-0000-0000-0000-000000000001)/ManagerService.reject
+Content-Type: application/json
+
+{ "reason": "Please compare vendor quotes first" }
+
+
+### 5. Approve PR-2026-0002 again: expect 404 (it left the manager's window)
+POST http://localhost:4004/manager/PurchaseRequisitions(a0000000-0000-0000-0000-000000000002)/ManagerService.approve
+Content-Type: application/json
+
+{}

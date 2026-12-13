@@ -27,13 +27,14 @@ entity PRStatuses {
 entity PurchaseRequisitions : cuid, managed {
     prNumber      : String(20);
     title         : String(100) @mandatory;
-    justification : String(500);
     requester     : Association to Employees;
     department    : Association to Departments;
     status        : Association to PRStatuses default 'DRAFT';
     currency      : String(3) default 'INR';
     totalAmount   : Decimal(15,2);
     neededBy      : Date;
+    justification   : String(500);
+    rejectionReason : String(500);
     items         : Composition of many PRItems on items.pr = $self;
 }
 
