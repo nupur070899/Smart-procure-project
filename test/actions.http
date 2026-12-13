@@ -31,3 +31,18 @@ POST http://localhost:4004/manager/PurchaseRequisitions(a0000000-0000-0000-0000-
 Content-Type: application/json
 
 {}
+
+
+
+### 6. Procurement orders PR-2026-0003
+POST http://localhost:4004/procurement/PurchaseRequisitions(a0000000-0000-0000-0000-000000000003)/ProcurementService.markOrdered
+Content-Type: application/json
+
+{}
+
+
+### 7. Order it AGAIN: expect 404 (it left the procurement window)
+POST http://localhost:4004/procurement/PurchaseRequisitions(a0000000-0000-0000-0000-000000000003)/ProcurementService.markOrdered
+Content-Type: application/json
+
+{}
