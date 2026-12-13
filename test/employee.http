@@ -57,3 +57,19 @@ Content-Type: application/json
     { "itemNo": 10, "description": "Chair", "quantity": 0, "unitPrice": 5000 }
   ]
 }
+
+
+
+### 8. Cheat test: try to set my own PR number
+POST http://localhost:4004/employee/PurchaseRequisitions
+Content-Type: application/json
+
+{
+  "title": "Cheat test",
+  "prNumber": "HACKED",
+  "requester_ID": "e0000000-0000-0000-0000-000000000002",
+  "department_ID": "d0000000-0000-0000-0000-000000000001",
+  "items": [
+    { "itemNo": 10, "description": "Chair", "quantity": 1, "unitPrice": 5000 }
+  ]
+}
