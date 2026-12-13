@@ -1,0 +1,49 @@
+### 1. No login at all: expect 401
+GET http://localhost:4004/employee/PurchaseRequisitions?$select=prNumber,status_code
+
+
+### 2. Rahul (employee role): expect 200
+GET http://localhost:4004/employee/PurchaseRequisitions?$select=prNumber,status_code
+Authorization: Basic rahul rahul
+
+
+### 3. Vikram (procurement role) on the employee door: expect 403
+GET http://localhost:4004/employee/PurchaseRequisitions?$select=prNumber,status_code
+Authorization: Basic vikram vikram
+
+
+
+### 4. Rahul creates a PR
+POST http://localhost:4004/employee/PurchaseRequisitions
+Content-Type: application/json
+Authorization: Basic rahul rahul
+
+{
+  "title": "Whiteboards",
+  "requester_ID": "e0000000-0000-0000-0000-000000000002",
+  "department_ID": "d0000000-0000-0000-0000-000000000001",
+  "items": [
+    { "itemNo": 10, "description": "Whiteboard", "quantity": 2, "unitPrice": 4000 }
+  ]
+}
+
+
+
+### 5. Rahul (employee) tries the MANAGER door: expect 403
+GET http://localhost:4004/manager/PurchaseRequisitions?$select=prNumber,status_code
+Authorization: Basic rahul rahul
+
+
+### 6. Priya (manager) on the manager door: expect 200
+GET http://localhost:4004/manager/PurchaseRequisitions?$select=prNumber,status_code
+Authorization: Basic priya priya
+
+
+### 7. Priya (manager) tries the PROCUREMENT door: expect 403
+GET http://localhost:4004/procurement/PurchaseRequisitions?$select=prNumber,status_code
+Authorization: Basic priya priya
+
+
+### 8. Vikram (procurement) on the procurement door: expect 200
+GET http://localhost:4004/procurement/PurchaseRequisitions?$select=prNumber,status_code
+Authorization: Basic vikram vikram

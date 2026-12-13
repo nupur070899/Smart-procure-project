@@ -18,6 +18,15 @@
         "credentials": {
           "url": "db/smartprocure.sqlite"
         }
+      },
+      "auth": {
+        "kind": "mocked",
+        "users": {
+          "rahul": { "password": "rahul", "roles": ["employee"] },
+          "priya": { "password": "priya", "roles": ["manager"] },
+          "vikram": { "password": "vikram", "roles": ["procurement"] },
+          "nupur": { "password": "nupur", "roles": ["admin"] }
+        }
       }
     }
   },

@@ -1,6 +1,7 @@
 using { smartprocure as db } from '../db/schema';
 
 @path: '/procurement'
+@requires: 'procurement'
 service ProcurementService {
     @readonly entity PurchaseRequisitions as projection on db.PurchaseRequisitions
         where status.code = 'APPROVED'
