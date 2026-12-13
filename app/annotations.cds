@@ -32,9 +32,10 @@ annotate service.PurchaseRequisitions with @(
         { Value : neededBy }
     ],
 
-    UI.Facets : [
+       UI.Facets : [
         { $Type : 'UI.ReferenceFacet', Label : 'General', Target : '@UI.FieldGroup#General' },
-        { $Type : 'UI.ReferenceFacet', Label : 'Items',   Target : 'items/@UI.LineItem' }
+        { $Type : 'UI.ReferenceFacet', Label : 'Items',   Target : 'items/@UI.LineItem' },
+        { $Type : 'UI.ReferenceFacet', Label : 'History', Target : 'history/@UI.LineItem' }
     ],
 
     UI.FieldGroup #General : {
@@ -76,3 +77,13 @@ annotate service.PurchaseRequisitions with {
     department @title : 'Department';
     requester  @title : 'Requester';
 };
+
+annotate service.PRHistory with @(
+    UI.LineItem : [
+        { Value : createdAt,       Label : 'When' },
+        { Value : createdBy,       Label : 'Who' },
+        { Value : fromStatus.name, Label : 'From' },
+        { Value : toStatus.name,   Label : 'To' },
+        { Value : comment,         Label : 'Comment' }
+    ]
+);
