@@ -1,0 +1,31 @@
+### 1. See IT's budget BEFORE (expect available 440000)
+GET http://localhost:4004/admin/Budgets?$select=fiscalYear,allocatedAmount,reservedAmount,availableAmount&$expand=department($select=name)
+
+
+### 2. Submit PR-2026-0001 (282000): should work
+POST http://localhost:4004/employee/PurchaseRequisitions(a0000000-0000-0000-0000-000000000001)/EmployeeService.submit
+Content-Type: application/json
+
+{}
+
+
+### 3. Create a big PR in IT (200000)
+# @name bigPR
+POST http://localhost:4004/employee/PurchaseRequisitions
+Content-Type: application/json
+
+{
+  "title": "Server upgrade",
+  "requester_ID": "e0000000-0000-0000-0000-000000000002",
+  "department_ID": "d0000000-0000-0000-0000-000000000001",
+  "items": [
+    { "itemNo": 10, "description": "Server rack", "quantity": 1, "unitPrice": 200000 }
+  ]
+}
+
+
+### 4. Submit the big PR: should be REFUSED (not enough budget)
+POST http://localhost:4004/employee/PurchaseRequisitions({{bigPR.response.body.ID}})/EmployeeService.submit
+Content-Type: application/json
+
+{}
