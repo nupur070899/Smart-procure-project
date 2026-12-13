@@ -42,3 +42,19 @@ Content-Type: application/json
 {
   "justification": "This should fail"
 }
+
+
+
+
+### 9. Create a PR through the ADMIN door: numbers and totals should appear now
+POST http://localhost:4004/admin/PurchaseRequisitions
+Content-Type: application/json
+
+{
+  "title": "Admin created PR",
+  "requester_ID": "e0000000-0000-0000-0000-000000000002",
+  "department_ID": "d0000000-0000-0000-0000-000000000001",
+  "items": [
+    { "itemNo": 10, "description": "Monitor", "quantity": 2, "unitPrice": 15000 }
+  ]
+}
