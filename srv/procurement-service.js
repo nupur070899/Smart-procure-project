@@ -1,5 +1,6 @@
 import cds from '@sap/cds';
 import { logStatusChange } from './lib/history.js';
+import { consumeBudget } from './lib/budget.js';
 
 const { SELECT, UPDATE } = cds.ql;
 
@@ -8,7 +9,8 @@ export default class ProcurementService extends cds.ApplicationService {
         const { PurchaseRequisitions } = this.entities;
 
         this.on('markOrdered', PurchaseRequisitions, async (req) => {
-            const pr = await SELECT.one.from(req.subject).columns('ID', 'status_code');
+            const pr = await SELECT.one.from(req.subject)
+                .columns('ID', 'status_code', 'department_ID', 'totalAmount');
 
             if (!pr) {
                 return req.reject(404, 'Purchase requisition not found or not approved');
@@ -18,6 +20,7 @@ export default class ProcurementService extends cds.ApplicationService {
             }
 
             await UPDATE(req.subject).with({ status_code: 'ORDERED' });
+            await consumeBudget(pr.department_ID, pr.totalAmount);
             await logStatusChange(pr.ID, 'APPROVED', 'ORDERED', 'Marked as ordered by procurement');
         });
 

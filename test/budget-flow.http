@@ -1,0 +1,35 @@
+### 1. Budgets at the start
+GET http://localhost:4004/admin/Budgets?$select=allocatedAmount,reservedAmount,consumedAmount,availableAmount&$expand=department($select=name)
+
+
+### 2. Employee submits PR-0001 (282000, IT)
+POST http://localhost:4004/employee/PurchaseRequisitions(a0000000-0000-0000-0000-000000000001)/EmployeeService.submit
+Content-Type: application/json
+
+{}
+
+
+### 3. Budgets after submit (IT reserved goes up)
+GET http://localhost:4004/admin/Budgets?$select=allocatedAmount,reservedAmount,consumedAmount,availableAmount&$expand=department($select=name)
+
+
+### 4. Manager rejects PR-0001 (money is released)
+POST http://localhost:4004/manager/PurchaseRequisitions(a0000000-0000-0000-0000-000000000001)/ManagerService.reject
+Content-Type: application/json
+
+{ "reason": "Budget too tight this quarter" }
+
+
+### 5. Budgets after reject (IT reserved goes back down)
+GET http://localhost:4004/admin/Budgets?$select=allocatedAmount,reservedAmount,consumedAmount,availableAmount&$expand=department($select=name)
+
+
+### 6. Procurement orders PR-0003 (80000, Finance)
+POST http://localhost:4004/procurement/PurchaseRequisitions(a0000000-0000-0000-0000-000000000003)/ProcurementService.markOrdered
+Content-Type: application/json
+
+{}
+
+
+### 7. Budgets after order (Finance: reserved to consumed)
+GET http://localhost:4004/admin/Budgets?$select=allocatedAmount,reservedAmount,consumedAmount,availableAmount&$expand=department($select=name)

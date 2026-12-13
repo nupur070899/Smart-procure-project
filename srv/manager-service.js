@@ -1,5 +1,6 @@
 import cds from '@sap/cds';
 import { logStatusChange } from './lib/history.js';
+import { releaseBudget } from './lib/budget.js';
 
 const { SELECT, UPDATE } = cds.ql;
 
@@ -28,7 +29,8 @@ export default class ManagerService extends cds.ApplicationService {
                 return req.reject(400, 'A rejection reason is required');
             }
 
-            const pr = await SELECT.one.from(req.subject).columns('ID', 'status_code');
+            const pr = await SELECT.one.from(req.subject)
+                .columns('ID', 'status_code', 'department_ID', 'totalAmount');
 
             if (!pr) {
                 return req.reject(404, 'Purchase requisition not found or not awaiting approval');
@@ -38,6 +40,7 @@ export default class ManagerService extends cds.ApplicationService {
             }
 
             await UPDATE(req.subject).with({ status_code: 'REJECTED', rejectionReason: reason });
+            await releaseBudget(pr.department_ID, pr.totalAmount);
             await logStatusChange(pr.ID, 'SUBMITTED', 'REJECTED', reason);
         });
 
