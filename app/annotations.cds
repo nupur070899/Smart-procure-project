@@ -69,3 +69,9 @@ annotate service.PRItems with {
     unitPrice   @title : 'Unit Price';
     netAmount   @title : 'Net Amount';
 };
+
+annotate service.PurchaseRequisitions with {
+    status     @title : 'Status';
+    department @title : 'Department';
+    requester  @title : 'Requester';
+};
