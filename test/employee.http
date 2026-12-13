@@ -31,3 +31,29 @@ Content-Type: application/json
 ### 5. The Employees list does not exist behind this door
 GET http://localhost:4004/employee/Employees
 
+
+
+### 6. No items: expect 400
+POST http://localhost:4004/employee/PurchaseRequisitions
+Content-Type: application/json
+
+{
+  "title": "Empty request",
+  "requester_ID": "e0000000-0000-0000-0000-000000000002",
+  "department_ID": "d0000000-0000-0000-0000-000000000001",
+  "items": []
+}
+
+
+### 7. Quantity zero: expect 400
+POST http://localhost:4004/employee/PurchaseRequisitions
+Content-Type: application/json
+
+{
+  "title": "Bad quantity",
+  "requester_ID": "e0000000-0000-0000-0000-000000000002",
+  "department_ID": "d0000000-0000-0000-0000-000000000001",
+  "items": [
+    { "itemNo": 10, "description": "Chair", "quantity": 0, "unitPrice": 5000 }
+  ]
+}
