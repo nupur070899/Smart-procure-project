@@ -1,5 +1,6 @@
 import cds from '@sap/cds';
 import { registerPRLogic } from './lib/pr-logic.js';
+import { logStatusChange } from './lib/history.js';
 
 const { SELECT, UPDATE } = cds.ql;
 
@@ -10,7 +11,7 @@ export default class EmployeeService extends cds.ApplicationService {
         const { PurchaseRequisitions } = this.entities;
 
         this.on('submit', PurchaseRequisitions, async (req) => {
-            const pr = await SELECT.one.from(req.subject).columns('status_code');
+            const pr = await SELECT.one.from(req.subject).columns('ID', 'status_code');
 
             if (!pr) {
                 return req.reject(404, 'Purchase requisition not found');
@@ -20,6 +21,7 @@ export default class EmployeeService extends cds.ApplicationService {
             }
 
             await UPDATE(req.subject).with({ status_code: 'SUBMITTED' });
+            await logStatusChange(pr.ID, 'DRAFT', 'SUBMITTED', 'Submitted for approval');
 
             return SELECT.one.from(req.subject);
         });

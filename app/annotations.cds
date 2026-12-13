@@ -4,11 +4,12 @@ annotate service.PurchaseRequisitions with {
     prNumber      @title : 'PR Number';
     title         @title : 'Title';
     justification @title : 'Justification';
-    status_code   @title : 'Status';
-    department_ID @title : 'Department';
     totalAmount   @title : 'Total Amount';
     currency      @title : 'Currency';
     neededBy      @title : 'Needed By';
+    status     @title : 'Status';
+    department @title : 'Department';
+    requester  @title : 'Requester';
 };
 
 annotate service.PurchaseRequisitions with @(

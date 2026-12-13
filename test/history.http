@@ -1,0 +1,27 @@
+### 1. Create a PR (should log "Request created")
+POST http://localhost:4004/employee/PurchaseRequisitions
+Content-Type: application/json
+
+{
+  "title": "History test PR",
+  "requester_ID": "e0000000-0000-0000-0000-000000000002",
+  "department_ID": "d0000000-0000-0000-0000-000000000001",
+  "items": [
+    { "itemNo": 10, "description": "Keyboard", "quantity": 2, "unitPrice": 3000 }
+  ]
+}
+
+
+### 2. Submit the seed draft PR-2026-0001 (should log "Submitted")
+POST http://localhost:4004/employee/PurchaseRequisitions(a0000000-0000-0000-0000-000000000001)/EmployeeService.submit
+Content-Type: application/json
+
+{}
+
+
+
+### 3. Submit PR-2026-0004 (should now log DRAFT to SUBMITTED)
+POST http://localhost:4004/employee/PurchaseRequisitions(1673c91a-3723-49eb-9bdb-7949d18a856b)/EmployeeService.submit
+Content-Type: application/json
+
+{}

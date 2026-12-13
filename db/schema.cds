@@ -36,6 +36,7 @@ entity PurchaseRequisitions : cuid, managed {
     justification   : String(500);
     rejectionReason : String(500);
     items         : Composition of many PRItems on items.pr = $self;
+     history       : Composition of many PRHistory on history.pr = $self;
 }
 
 entity PRItems : cuid {
@@ -55,4 +56,11 @@ entity Budgets : cuid, managed {
     reservedAmount  : Decimal(15,2) default 0;
     consumedAmount  : Decimal(15,2) default 0;
     availableAmount : Decimal(15,2) = allocatedAmount - reservedAmount - consumedAmount;
+}
+
+entity PRHistory : cuid, managed {
+    pr         : Association to PurchaseRequisitions;
+    fromStatus : Association to PRStatuses;
+    toStatus   : Association to PRStatuses;
+    comment    : String(500);
 }

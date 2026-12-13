@@ -8,4 +8,5 @@ service AdminService {
     entity PRItems              as projection on db.PRItems;
     entity PRStatuses           as projection on db.PRStatuses;
     entity Budgets              as projection on db.Budgets;
+    @readonly entity PRHistory as projection on db.PRHistory;
 }

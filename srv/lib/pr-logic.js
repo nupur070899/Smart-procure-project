@@ -1,4 +1,5 @@
 import cds from '@sap/cds';
+import { logStatusChange } from './history.js';
 
 const { SELECT } = cds.ql;
 
@@ -40,5 +41,10 @@ export function registerPRLogic(srv) {
 
         const next = last ? Number(last.prNumber.split('-')[2]) + 1 : 1;
         req.data.prNumber = `PR-${year}-${String(next).padStart(4, '0')}`;
+    });
+
+    srv.after('CREATE', PurchaseRequisitions, async (result, req) => {
+        console.log('after CREATE result:', result);
+        await logStatusChange(result?.ID ?? req.data.ID, null, 'DRAFT', 'Request created');
     });
 }

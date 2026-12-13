@@ -1,4 +1,5 @@
 import cds from '@sap/cds';
+import { logStatusChange } from './lib/history.js';
 
 const { SELECT, UPDATE } = cds.ql;
 
@@ -7,7 +8,7 @@ export default class ManagerService extends cds.ApplicationService {
         const { PurchaseRequisitions } = this.entities;
 
         this.on('approve', PurchaseRequisitions, async (req) => {
-            const pr = await SELECT.one.from(req.subject).columns('status_code');
+            const pr = await SELECT.one.from(req.subject).columns('ID', 'status_code');
 
             if (!pr) {
                 return req.reject(404, 'Purchase requisition not found or not awaiting approval');
@@ -17,6 +18,7 @@ export default class ManagerService extends cds.ApplicationService {
             }
 
             await UPDATE(req.subject).with({ status_code: 'APPROVED' });
+            await logStatusChange(pr.ID, 'SUBMITTED', 'APPROVED', 'Approved by manager');
         });
 
         this.on('reject', PurchaseRequisitions, async (req) => {
@@ -26,7 +28,7 @@ export default class ManagerService extends cds.ApplicationService {
                 return req.reject(400, 'A rejection reason is required');
             }
 
-            const pr = await SELECT.one.from(req.subject).columns('status_code');
+            const pr = await SELECT.one.from(req.subject).columns('ID', 'status_code');
 
             if (!pr) {
                 return req.reject(404, 'Purchase requisition not found or not awaiting approval');
@@ -36,6 +38,7 @@ export default class ManagerService extends cds.ApplicationService {
             }
 
             await UPDATE(req.subject).with({ status_code: 'REJECTED', rejectionReason: reason });
+            await logStatusChange(pr.ID, 'SUBMITTED', 'REJECTED', reason);
         });
 
         return super.init();
