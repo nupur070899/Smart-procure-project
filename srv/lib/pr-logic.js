@@ -7,6 +7,21 @@ export function registerPRLogic(srv) {
     const { PurchaseRequisitions } = srv.entities;
 
     srv.before('CREATE', PurchaseRequisitions, async (req) => {
+        // The requester and department come from the logged-in user, never from the client
+        const employeeId = req.user?.attr?.employeeId;
+
+        if (employeeId) {
+            const { Employees } = cds.entities('smartprocure');
+            const employee = await SELECT.one.from(Employees)
+                .columns('department_ID')
+                .where({ ID: employeeId });
+
+            req.data.requester_ID = employeeId;
+            if (employee) {
+                req.data.department_ID = employee.department_ID;
+            }
+        }
+
         const items = req.data.items || [];
 
         if (items.length === 0) {
@@ -44,7 +59,6 @@ export function registerPRLogic(srv) {
     });
 
     srv.after('CREATE', PurchaseRequisitions, async (result, req) => {
-        console.log('after CREATE result:', result);
         await logStatusChange(result?.ID ?? req.data.ID, null, 'DRAFT', 'Request created');
     });
 }

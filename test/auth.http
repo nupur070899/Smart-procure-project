@@ -98,3 +98,41 @@ Content-Type: application/json
 Authorization: Basic priya priya
 
 {}
+
+
+
+### 15. Rahul tries to forge the requester and department (claims to be Priya in Finance)
+POST http://localhost:4004/employee/PurchaseRequisitions
+Content-Type: application/json
+Authorization: Basic rahul rahul
+
+{
+  "title": "Identity test",
+  "requester_ID": "e0000000-0000-0000-0000-000000000001",
+  "department_ID": "d0000000-0000-0000-0000-000000000002",
+  "items": [
+    { "itemNo": 10, "description": "Mouse", "quantity": 1, "unitPrice": 1000 }
+  ]
+}
+
+
+### 16. Check who the system recorded (admin door, no login needed yet)
+GET http://localhost:4004/admin/PurchaseRequisitions?$select=title,requester_ID,department_ID&$filter=title eq 'Identity test'
+
+
+### 17. Rahul lists his PRs: must NOT include PR-2026-0003 (Anita's)
+GET http://localhost:4004/employee/PurchaseRequisitions?$select=prNumber,title
+Authorization: Basic rahul rahul
+
+
+### 18. Rahul reads Anita's PR directly: expect 404
+GET http://localhost:4004/employee/PurchaseRequisitions(a0000000-0000-0000-0000-000000000003)
+Authorization: Basic rahul rahul
+
+
+### 19. Rahul tries to approve his own PR by editing the status: expect 403
+PATCH http://localhost:4004/employee/PurchaseRequisitions(a0000000-0000-0000-0000-000000000001)
+Content-Type: application/json
+Authorization: Basic rahul rahul
+
+{ "status_code": "APPROVED" }

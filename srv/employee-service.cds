@@ -12,3 +12,15 @@ service EmployeeService {
     @readonly entity PRStatuses  as projection on db.PRStatuses;
     @readonly entity PRHistory   as projection on db.PRHistory;
 }
+
+annotate EmployeeService.PurchaseRequisitions with @(restrict : [
+    {
+        grant : 'CREATE',
+        to    : 'employee'
+    },
+    {
+        grant : [ 'READ', 'submit' ],
+        to    : 'employee',
+        where : 'requester_ID = $user.employeeId'
+    }
+]);
