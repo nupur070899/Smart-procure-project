@@ -19,12 +19,29 @@
           "url": "db/smartprocure.sqlite"
         }
       },
-      "auth": {
+            "auth": {
         "kind": "mocked",
         "users": {
-          "rahul": { "password": "rahul", "roles": ["employee"] },
-          "priya": { "password": "priya", "roles": ["manager"] },
-          "vikram": { "password": "vikram", "roles": ["procurement"] },
+          "rahul": {
+            "password": "rahul",
+            "roles": ["employee"],
+            "attr": { "employeeId": "e0000000-0000-0000-0000-000000000002" }
+          },
+          "priya": {
+            "password": "priya",
+            "roles": ["manager"],
+            "attr": { "employeeId": "e0000000-0000-0000-0000-000000000001" }
+          },
+          "anita": {
+            "password": "anita",
+            "roles": ["manager"],
+            "attr": { "employeeId": "e0000000-0000-0000-0000-000000000003" }
+          },
+          "vikram": {
+            "password": "vikram",
+            "roles": ["procurement"],
+            "attr": { "employeeId": "e0000000-0000-0000-0000-000000000004" }
+          },
           "nupur": { "password": "nupur", "roles": ["admin"] }
         }
       }

@@ -14,4 +14,13 @@ service ManagerService {
     @readonly entity Employees   as projection on db.Employees;
     @readonly entity Departments as projection on db.Departments;
     @readonly entity PRStatuses  as projection on db.PRStatuses;
+    @readonly entity PRHistory   as projection on db.PRHistory;
 }
+
+annotate ManagerService.PurchaseRequisitions with @(restrict : [
+    {
+        grant : [ 'READ', 'approve', 'reject' ],
+        to    : 'manager',
+        where : 'requester.manager.ID = $user.employeeId'
+    }
+]);

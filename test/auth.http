@@ -47,3 +47,54 @@ Authorization: Basic priya priya
 ### 8. Vikram (procurement) on the procurement door: expect 200
 GET http://localhost:4004/procurement/PurchaseRequisitions?$select=prNumber,status_code
 Authorization: Basic vikram vikram
+
+
+
+### 9. Rahul creates a PR (his manager is Priya)
+# @name teamPR
+POST http://localhost:4004/employee/PurchaseRequisitions
+Content-Type: application/json
+Authorization: Basic rahul rahul
+
+{
+  "title": "Team monitors",
+  "requester_ID": "e0000000-0000-0000-0000-000000000002",
+  "department_ID": "d0000000-0000-0000-0000-000000000001",
+  "items": [
+    { "itemNo": 10, "description": "Monitor", "quantity": 2, "unitPrice": 15000 }
+  ]
+}
+
+
+### 10. Rahul submits it
+POST http://localhost:4004/employee/PurchaseRequisitions({{teamPR.response.body.ID}})/EmployeeService.submit
+Content-Type: application/json
+Authorization: Basic rahul rahul
+
+{}
+
+
+### 11. Anita (Finance manager) lists submitted PRs: should NOT see Rahul's PRs
+GET http://localhost:4004/manager/PurchaseRequisitions?$select=prNumber,title
+Authorization: Basic anita anita
+
+
+### 12. Priya (Rahul's manager) lists submitted PRs: should see them
+GET http://localhost:4004/manager/PurchaseRequisitions?$select=prNumber,title
+Authorization: Basic priya priya
+
+
+### 13. Anita tries to approve Rahul's PR: should be refused
+POST http://localhost:4004/manager/PurchaseRequisitions({{teamPR.response.body.ID}})/ManagerService.approve
+Content-Type: application/json
+Authorization: Basic anita anita
+
+{}
+
+
+### 14. Priya approves it: expect 204
+POST http://localhost:4004/manager/PurchaseRequisitions({{teamPR.response.body.ID}})/ManagerService.approve
+Content-Type: application/json
+Authorization: Basic priya priya
+
+{}
