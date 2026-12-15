@@ -24,3 +24,19 @@ annotate EmployeeService.PurchaseRequisitions with @(restrict : [
         where : 'requester_ID = $user.employeeId'
     }
 ]);
+
+annotate EmployeeService.PRItems with @(restrict : [
+    {
+        grant : 'READ',
+        to    : 'employee',
+        where : 'pr.requester_ID = $user.employeeId'
+    }
+]);
+
+annotate EmployeeService.PRHistory with @(restrict : [
+    {
+        grant : 'READ',
+        to    : 'employee',
+        where : 'pr.requester_ID = $user.employeeId'
+    }
+]);

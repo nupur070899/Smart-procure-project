@@ -136,3 +136,53 @@ Content-Type: application/json
 Authorization: Basic rahul rahul
 
 { "status_code": "APPROVED" }
+
+
+
+### 20. Rahul lists items: must NOT include "Budgeting tool license" (Anita's)
+GET http://localhost:4004/employee/PRItems?$select=description
+Authorization: Basic rahul rahul
+
+
+### 21. Rahul creates a PR with items: must STILL work (201)
+POST http://localhost:4004/employee/PurchaseRequisitions
+Content-Type: application/json
+Authorization: Basic rahul rahul
+
+{
+  "title": "Deep insert check",
+  "items": [
+    { "itemNo": 10, "description": "Cable", "quantity": 3, "unitPrice": 500 }
+  ]
+}
+
+
+### 22. Rahul tries to cut the price of his own item: expect 403
+PATCH http://localhost:4004/employee/PRItems(c0000000-0000-0000-0000-000000000001)
+Content-Type: application/json
+Authorization: Basic rahul rahul
+
+{ "unitPrice": 1 }
+
+
+### 23. Priya lists items: only her team's
+GET http://localhost:4004/manager/PRItems?$select=description
+Authorization: Basic priya priya
+
+
+### 24. Anita lists items: expect none (nobody reports to her with a submitted PR)
+GET http://localhost:4004/manager/PRItems?$select=description
+Authorization: Basic anita anita
+
+
+
+
+### 25. Which PRs does Priya see?
+GET http://localhost:4004/manager/PurchaseRequisitions?$select=prNumber,status_code
+Authorization: Basic priya priya
+
+
+
+### 26. Rahul looks for Anita's item: must return an empty list
+GET http://localhost:4004/employee/PRItems?$filter=description eq 'Budgeting tool license'
+Authorization: Basic rahul rahul

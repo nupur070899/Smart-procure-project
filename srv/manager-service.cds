@@ -24,3 +24,19 @@ annotate ManagerService.PurchaseRequisitions with @(restrict : [
         where : 'requester.manager.ID = $user.employeeId'
     }
 ]);
+
+annotate ManagerService.PRItems with @(restrict : [
+    {
+        grant : 'READ',
+        to    : 'manager',
+        where : 'pr.requester.manager.ID = $user.employeeId'
+    }
+]);
+
+annotate ManagerService.PRHistory with @(restrict : [
+    {
+        grant : 'READ',
+        to    : 'manager',
+        where : 'pr.requester.manager.ID = $user.employeeId'
+    }
+]);
