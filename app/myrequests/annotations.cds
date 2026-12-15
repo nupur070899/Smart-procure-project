@@ -80,3 +80,11 @@ annotate service.PRHistory with @(
 annotate service.PurchaseRequisitions with @(
     Capabilities.DeleteRestrictions.Deletable : false
 );
+
+annotate service.PurchaseRequisitions with actions {
+    submit @(
+        Core.OperationAvailable : {
+            $edmJson : { $Eq : [ { $Path : 'in/status_code' }, 'DRAFT' ] }
+        }
+    );
+};
