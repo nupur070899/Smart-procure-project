@@ -10,7 +10,7 @@ export default class ProcurementService extends cds.ApplicationService {
 
         this.on('markOrdered', PurchaseRequisitions, async (req) => {
             const pr = await SELECT.one.from(req.subject)
-                .columns('ID', 'status_code', 'department_ID', 'totalAmount');
+                .columns('ID', 'prNumber', 'status_code', 'department_ID', 'totalAmount');
 
             if (!pr) {
                 return req.reject(404, 'Purchase requisition not found or not approved');
@@ -22,6 +22,8 @@ export default class ProcurementService extends cds.ApplicationService {
             await UPDATE(req.subject).with({ status_code: 'ORDERED' });
             await consumeBudget(pr.department_ID, pr.totalAmount);
             await logStatusChange(pr.ID, 'APPROVED', 'ORDERED', 'Marked as ordered by procurement');
+
+            req.notify(`${pr.prNumber} has been marked as ordered`);
         });
 
         return super.init();
