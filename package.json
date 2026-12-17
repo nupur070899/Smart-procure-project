@@ -11,7 +11,8 @@
   },
   "scripts": {
     "start": "cds-serve",
-    "watch-myrequests": "cds watch --open smartprocure.myrequests/index.html?sap-ui-xx-viewCache=false --livereload false"
+    "watch-myrequests": "cds watch --open smartprocure.myrequests/index.html?sap-ui-xx-viewCache=false --livereload false",
+    "watch-approvals": "cds watch --open smartprocure.approvals/index.html?sap-ui-xx-viewCache=false --livereload false"
   },
   "cds": {
     "requires": {
@@ -75,6 +76,7 @@
     "app/*"
   ],
   "sapux": [
-    "app/myrequests"
+    "app/myrequests",
+    "app/approvals"
   ]
 }

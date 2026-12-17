@@ -13,7 +13,7 @@ export default class EmployeeService extends cds.ApplicationService {
 
         this.on('submit', PurchaseRequisitions, async (req) => {
             const pr = await SELECT.one.from(req.subject)
-                .columns('ID', 'status_code', 'department_ID', 'totalAmount');
+                .columns('ID', 'prNumber', 'status_code', 'department_ID', 'totalAmount');
 
             if (!pr) {
                 return req.reject(404, 'Purchase requisition not found');
@@ -26,6 +26,8 @@ export default class EmployeeService extends cds.ApplicationService {
 
             await UPDATE(req.subject).with({ status_code: 'SUBMITTED' });
             await logStatusChange(pr.ID, 'DRAFT', 'SUBMITTED', 'Submitted for approval');
+
+            req.notify(`${pr.prNumber} has been submitted for approval`);
 
             return SELECT.one.from(req.subject);
         });
