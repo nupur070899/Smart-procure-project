@@ -75,3 +75,24 @@ annotate service.PRHistory with @(
         Visualizations : [ '@UI.LineItem' ]
     }
 );
+annotate service.PurchaseRequisitions with {
+    status @(
+        Common.Text                     : status.name,
+        Common.TextArrangement          : #TextOnly,
+        Common.ValueListWithFixedValues : true,
+        Common.ValueList                : {
+            CollectionPath : 'PRStatuses',
+            Parameters     : [
+                {
+                    $Type             : 'Common.ValueListParameterInOut',
+                    LocalDataProperty : status_code,
+                    ValueListProperty : 'code'
+                },
+                {
+                    $Type             : 'Common.ValueListParameterDisplayOnly',
+                    ValueListProperty : 'name'
+                }
+            ]
+        }
+    );
+};

@@ -88,3 +88,18 @@ annotate service.PurchaseRequisitions with actions {
         }
     );
 };
+
+annotate service.PRStatuses with @cds.odata.valuelist;
+
+annotate service.PRStatuses with {
+    code @title : 'Status Code';
+    name @title : 'Status';
+};
+
+annotate service.PurchaseRequisitions with {
+    status @(
+        Common.Text                     : status.name,
+        Common.TextArrangement          : #TextOnly,
+        Common.ValueListWithFixedValues : true
+    );
+};
